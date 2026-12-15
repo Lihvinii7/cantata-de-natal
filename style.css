@@ -783,3 +783,126 @@ tbody tr:hover {
         page-break-after: auto;
     }
 }
+
+/* =====================================================
+   TELA DE LOGIN ADMIN E LOGOS (TOPO + FICHA A4)
+===================================================== */
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0f3d22 0%, var(--natal-verde) 60%, var(--natal-vermelho) 150%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 18px;
+    padding: 30px 26px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    border-top: 4px solid var(--natal-dourado);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+}
+
+.login-logo {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    margin: 0 auto 4px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 4px;
+    border: 2px solid var(--natal-verde-claro);
+}
+
+.login-card h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    color: var(--natal-verde);
+}
+
+.login-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.login-card .campo {
+    text-align: left;
+}
+
+.erro-login {
+    color: var(--natal-vermelho-vivo) !important;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+.btn-full {
+    width: 100%;
+    justify-content: center;
+}
+
+.topo-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-topo-sistema {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 5px;
+    border: 2px solid var(--natal-dourado-brilho);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.topo-acoes-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-sair-topo {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.btn-sair-topo:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.ficha-logo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    gap: 3px;
+}
+
+.ficha-logo-img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}

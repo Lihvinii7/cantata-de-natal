@@ -11,20 +11,58 @@
 <body>
 
     <!-- =====================================================
+         TELA DE LOGIN ADMIN (BLOQUEIA ACESSO SEM AUTENTICAÇÃO)
+    ====================================================== -->
+    <div id="telaLoginAdmin" class="login-overlay no-print">
+        <form id="formLoginAdmin" class="login-card">
+            <img src="logo-adra.png" alt="Logo ADRA" class="login-logo">
+            <span class="selo-natal">
+                <i class="fa-solid fa-lock"></i> Acesso Restrito • Cantata 2026
+            </span>
+            <h2>Painel Administrativo ASA / ADRA</h2>
+            <p>Entre com o e-mail e senha autorizados para acessar os cadastros.</p>
+
+            <div class="campo">
+                <label for="loginEmail">E-mail do Administrador</label>
+                <input type="email" id="loginEmail" required placeholder="admin@exemplo.com">
+            </div>
+
+            <div class="campo">
+                <label for="loginSenha">Senha</label>
+                <input type="password" id="loginSenha" required placeholder="••••••••">
+            </div>
+
+            <p id="erroLoginMsg" class="erro-login"></p>
+
+            <button type="submit" id="btnEntrarAdmin" class="btn-natal-primario btn-full">
+                <i class="fa-solid fa-right-to-bracket"></i> Entrar no Sistema
+            </button>
+        </form>
+    </div>
+
+    <!-- =====================================================
          TELA PRINCIPAL (LISTA DE FICHAS - CANTATA DE NATAL)
     ====================================================== -->
-    <main class="container no-print">
+    <main id="appPrincipal" class="container no-print" style="display: none;">
         <header class="topo-sistema">
-            <div class="topo-titulo-box">
-                <span class="selo-natal">
-                    <i class="fa-solid fa-star"></i> Cantata de Natal 2026
-                </span>
-                <h1>Cadastro de Beneficiários — ASA / ADRA</h1>
-                <p>Serviço de Convivência e Fortalecimento de Vínculos • Ação Social da Igreja</p>
+            <div class="topo-esquerda">
+                <img src="logo-adra.png" alt="Logo ADRA" class="logo-topo-sistema">
+                <div class="topo-titulo-box">
+                    <span class="selo-natal">
+                        <i class="fa-solid fa-star"></i> Cantata de Natal 2026
+                    </span>
+                    <h1>Cadastro de Beneficiários — ASA / ADRA</h1>
+                    <p>Serviço de Convivência e Fortalecimento de Vínculos • Ação Social da Igreja</p>
+                </div>
             </div>
-            <button type="button" id="btnNovaFicha" class="btn-natal-primario">
-                <i class="fa-solid fa-plus"></i> Nova Ficha
-            </button>
+            <div class="topo-acoes-header">
+                <button type="button" id="btnNovaFicha" class="btn-natal-primario">
+                    <i class="fa-solid fa-plus"></i> Nova Ficha
+                </button>
+                <button type="button" id="btnSairAdmin" class="btn-sair-topo" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sair
+                </button>
+            </div>
         </header>
 
         <section class="card-sistema">
@@ -78,7 +116,6 @@
             </div>
 
             <form id="formFicha" class="modal-conteudo-scroll">
-                <!-- ID oculto: vazio = criar, preenchido = editar -->
                 <input type="hidden" id="fichaId" value="">
 
                 <p class="aviso-obrigatorio">
@@ -475,7 +512,6 @@
                 </div>
             </div>
 
-            <!-- FOLHA A4 FORMATADA IGUAL AO PDF -->
             <div id="areaImpressaoFicha" class="folha-a4-container"></div>
         </div>
     </div>

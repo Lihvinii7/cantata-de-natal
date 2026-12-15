@@ -10,6 +10,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // Elementos de autenticação
+    const telaLoginAdmin = document.getElementById("telaLoginAdmin");
+    const appPrincipal = document.getElementById("appPrincipal");
+    const formLoginAdmin = document.getElementById("formLoginAdmin");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginSenha = document.getElementById("loginSenha");
+    const erroLoginMsg = document.getElementById("erroLoginMsg");
+    const btnEntrarAdmin = document.getElementById("btnEntrarAdmin");
+    const btnSairAdmin = document.getElementById("btnSairAdmin");
+
+    // Elementos do sistema
     const tabelaFichas = document.getElementById("tabelaFichas");
     const campoBusca = document.getElementById("campoBusca");
     const filtroStatus = document.getElementById("filtroStatus");
@@ -33,6 +44,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const inputDataNasc = document.getElementById("inputDataNasc");
     const inputIdade = document.getElementById("inputIdade");
+
+    function atualizarEstadoAuth(session) {
+        if (session && session.user) {
+            telaLoginAdmin.style.display = "none";
+            appPrincipal.style.display = "block";
+            carregarTabela();
+        } else {
+            appPrincipal.style.display = "none";
+            telaLoginAdmin.style.display = "flex";
+            tabelaFichas.innerHTML = "";
+        }
+    }
+
+    formLoginAdmin.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        erroLoginMsg.textContent = "";
+        btnEntrarAdmin.disabled = true;
+        const txtOrig = btnEntrarAdmin.innerHTML;
+        btnEntrarAdmin.textContent = "Verificando...";
+
+        try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: loginEmail.value.trim(),
+                password: loginSenha.value
+            });
+            if (error) throw new Error("E-mail ou senha inválidos.");
+            atualizarEstadoAuth(data.session);
+        } catch (err) {
+            erroLoginMsg.textContent = err.message;
+        } finally {
+            btnEntrarAdmin.disabled = false;
+            btnEntrarAdmin.innerHTML = txtOrig;
+        }
+    });
+
+    btnSairAdmin.addEventListener("click", async function () {
+        await supabaseClient.auth.signOut();
+        atualizarEstadoAuth(null);
+    });
 
     inputDataNasc.addEventListener("change", function () {
         if (!this.value) return;
@@ -205,7 +255,10 @@ document.addEventListener("DOMContentLoaded", function () {
         areaImpressao.innerHTML = `
             <div class="pagina-ficha">
                 <div class="ficha-cabecalho">
-                    <div><strong>ADRA / ASA</strong></div>
+                    <div class="ficha-logo-box">
+                        <img src="logo-adra.png" alt="Logo ADRA" class="ficha-logo-img">
+                        <strong style="font-size:8pt;">ADRA / ASA</strong>
+                    </div>
                     <div class="ficha-cabecalho-centro">
                         <h3>SERVIÇO DE CONVIVÊNCIA E FORTALECIMENTO DE VÍNCULOS</h3>
                         <h4>CADASTRO DE BENEFICIÁRIOS</h4>
@@ -645,5 +698,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     campoBusca.addEventListener("input", carregarTabela);
     filtroStatus.addEventListener("change", carregarTabela);
-    carregarTabela();
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+        atualizarEstadoAuth(session);
+    });
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+        atualizarEstadoAuth(data.session);
+    });
 });
