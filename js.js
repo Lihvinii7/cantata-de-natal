@@ -1,5 +1,10 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const API = "http://127.0.0.1:5000";
+    // Preenche com a URL e a chave anon public do teu projeto no Supabase
+ const SUPABASE_URL = "https://uqufwzvdtriniiboidas.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
+    const TABELA = "beneficiarios_cantata";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const tabelaFichas = document.getElementById("tabelaFichas");
     const campoBusca = document.getElementById("campoBusca");
@@ -25,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const inputDataNasc = document.getElementById("inputDataNasc");
     const inputIdade = document.getElementById("inputIdade");
 
-    // Calcula idade automaticamente ao informar data de nascimento
     inputDataNasc.addEventListener("change", function () {
         if (!this.value) return;
         const nasc = new Date(this.value + "T00:00:00");
@@ -38,7 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (idade >= 0) inputIdade.value = idade;
     });
 
-    // Adicionar linha na tabela de familiares (até 13 pessoas), opcionalmente já preenchida
     function adicionarLinhaFamiliar(dadosFam = {}) {
         const total = listaFamiliares.querySelectorAll(".linha-familiar").length;
         if (total >= 13) {
@@ -53,14 +56,13 @@ document.addEventListener("DOMContentLoaded", function () {
             <input type="text" placeholder="Parentesco" data-fam="parentesco" value="${dadosFam.parentesco || ""}">
             <input type="text" placeholder="Ocupação" data-fam="ocupacao" value="${dadosFam.ocupacao || ""}">
             <input type="text" placeholder="Escolaridade" data-fam="escolaridade" value="${dadosFam.escolaridade || ""}">
-            <button type="button" class="btn-cinza" title="Remover" onclick="this.parentElement.remove()">&times;</button>
+            <button type="button" class="btn-cinza" title="Remover" onclick="this.parentElement.remove()">×</button>
         `;
         listaFamiliares.appendChild(div);
     }
 
     btnAddFamiliar.addEventListener("click", () => adicionarLinhaFamiliar());
 
-    // Abre modal vazio para CRIAR (POST)
     function abrirModalCriar() {
         formFicha.reset();
         fichaIdInput.value = "";
@@ -71,20 +73,27 @@ document.addEventListener("DOMContentLoaded", function () {
         modalFormulario.classList.add("aberto");
     }
 
-    // Abre modal preenchido para EDITAR (PUT)
+    async function buscarFichaPorId(id) {
+        const { data, error } = await supabaseClient
+            .from(TABELA)
+            .select("*")
+            .eq("id", id)
+            .single();
+
+        if (error) throw new Error(error.message || "Erro ao carregar ficha.");
+        return data;
+    }
+
     async function abrirModalEditar(id) {
         try {
-            const resp = await fetch(`${API}/fichas/${id}`);
-            const registro = await resp.json();
-            if (!resp.ok) throw new Error(registro.erro || "Erro ao carregar ficha para edição.");
-
+            const registro = await buscarFichaPorId(id);
             const d = registro.dados_ficha || {};
+
             formFicha.reset();
             fichaIdInput.value = registro.id;
             tituloModalForm.textContent = `Editar Ficha Nº ${registro.cadastro_numero || registro.id}`;
             btnSalvarFicha.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Salvar Alterações';
 
-            // Preenche inputs, selects e textareas pelo atributo name
             formFicha.querySelectorAll("input[name], select[name], textarea[name]").forEach(el => {
                 const nomeCampo = el.name;
                 if (el.type === "checkbox") {
@@ -97,7 +106,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
 
-            // Preenche membros da família
             listaFamiliares.innerHTML = "";
             const familiares = Array.isArray(d.familiares) ? d.familiares : [];
             if (familiares.length > 0) {
@@ -152,18 +160,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function marcarOpcao(valorAtual, opcoes) {
         return opcoes
-            .map(op => `(${valorAtual === op ? " <strong>X</strong> " : " &nbsp; "}) ${op}`)
-            .join(" &nbsp;&nbsp; ");
+            .map(op => `(${valorAtual === op ? " <strong>X</strong> " : "   "}) ${op}`)
+            .join("    ");
     }
 
     function marcarMultiplas(listaValores, opcoes) {
         const arr = Array.isArray(listaValores) ? listaValores : [];
         return opcoes
-            .map(op => `(${arr.includes(op) ? " <strong>X</strong> " : " &nbsp; "}) ${op}`)
-            .join(" &nbsp;&nbsp; ");
+            .map(op => `(${arr.includes(op) ? " <strong>X</strong> " : "   "}) ${op}`)
+            .join("    ");
     }
 
-    // Monta o layout oficial idêntico ao PDF ASA/ADRA
     function renderizarModeloFicha(registro) {
         const d = registro.dados_ficha || {};
         const numCadastro = registro.cadastro_numero || d.cadastro_numero || "____";
@@ -191,7 +198,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const ano = dataFichaPartes[0] || "2026";
 
         areaImpressao.innerHTML = `
-            <!-- PÁGINA 1 -->
             <div class="pagina-ficha">
                 <div class="ficha-cabecalho">
                     <div><strong>ADRA / ASA</strong></div>
@@ -237,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="ficha-opcoes">
                     <strong>Escolaridade:</strong>
                     ${marcarOpcao(d.escolaridade, ["Ensino Fundamental", "Ensino Médio", "Técnico", "Superior"])}
-                    &nbsp;|&nbsp;
+                     | 
                     ${marcarOpcao(d.situacao_escolar, ["Concluído", "Estudando", "Abandono"])}
                 </div>
                 <div class="ficha-linha">
@@ -274,7 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
                 <div class="ficha-opcoes">
                     ${marcarMultiplas(d.beneficios, ["Bolsa Família", "PETI", "BPC", "Aposentadoria", "Outros"])}
-                    &nbsp;&nbsp; <strong>Valor total do benefício recebido:</strong> R$ ${d.valor_beneficio || ""}
+                       <strong>Valor total do benefício recebido:</strong> R$ ${d.valor_beneficio || ""}
                 </div>
 
                 <div class="ficha-secao-titulo">III. Aspectos Familiares (Pessoas que residem na mesma casa):</div>
@@ -295,7 +301,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 </table>
             </div>
 
-            <!-- PÁGINA 2 -->
             <div class="pagina-ficha">
                 <div class="ficha-secao-titulo">Composição do Grupo Familiar (Continuação)</div>
                 <div class="ficha-linha">
@@ -349,18 +354,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
                 <div class="ficha-linha">
                     <div class="ficha-campo">
-                        <strong>Quantidade de Cômodos:</strong> ${d.comodos_total || "___"} &nbsp;|&nbsp;
-                        (${d.comodos_quartos || " "}) Quartos &nbsp;
-                        (${d.comodos_sala || " "}) Sala &nbsp;
-                        (${d.comodos_cozinha || " "}) Cozinha &nbsp;
-                        (${d.comodos_banheiro || " "}) Banheiro &nbsp;
+                        <strong>Quantidade de Cômodos:</strong> ${d.comodos_total || "___"}  | 
+                        (${d.comodos_quartos || " "}) Quartos  
+                        (${d.comodos_sala || " "}) Sala  
+                        (${d.comodos_cozinha || " "}) Cozinha  
+                        (${d.comodos_banheiro || " "}) Banheiro  
                         (${d.comodos_quintal || " "}) Quintal
                     </div>
                 </div>
                 <div class="ficha-opcoes">
                     <strong>Eletrodomésticos:</strong>
                     ${marcarMultiplas(d.eletros, ["TV", "Microondas", "Geladeira", "Maq. Lavar", "Computador"])}
-                    ${d.eletros_detalhes ? `&nbsp; <strong>Obs./Pol.:</strong> ${d.eletros_detalhes}` : ""}
+                    ${d.eletros_detalhes ? `  <strong>Obs./Pol.:</strong> ${d.eletros_detalhes}` : ""}
                 </div>
 
                 <div class="ficha-secao-titulo">V. Solicitação</div>
@@ -401,10 +406,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function abrirFichaPorId(id, imprimirDireto = false) {
         try {
-            const resp = await fetch(`${API}/fichas/${id}`);
-            const registro = await resp.json();
-            if (!resp.ok) throw new Error(registro.erro || "Erro ao abrir ficha.");
-
+            const registro = await buscarFichaPorId(id);
             renderizarModeloFicha(registro);
             modalVisualizar.classList.add("aberto");
 
@@ -416,19 +418,19 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Excluir ficha (DELETE)
     async function excluirFichaPorId(id, nome) {
         const confirmar = confirm(`Deseja realmente excluir a ficha de "${nome}"?\nEssa ação não poderá ser desfeita.`);
         if (!confirmar) return;
 
         try {
-            const resp = await fetch(`${API}/fichas/${id}`, {
-                method: "DELETE"
-            });
-            const res = await resp.json();
-            if (!resp.ok) throw new Error(res.erro || "Erro ao excluir ficha.");
+            const { error } = await supabaseClient
+                .from(TABELA)
+                .delete()
+                .eq("id", id);
 
-            alert(res.mensagem || "Ficha excluída com sucesso!");
+            if (error) throw new Error(error.message || "Erro ao excluir ficha.");
+
+            alert("Ficha excluída com sucesso!");
             carregarTabela();
         } catch (err) {
             alert(err.message);
@@ -442,22 +444,30 @@ document.addEventListener("DOMContentLoaded", function () {
         return "badge-status";
     }
 
-    // Listar e filtrar fichas (READ)
     async function carregarTabela() {
         try {
-            const params = new URLSearchParams();
-            if (campoBusca.value.trim()) {
-                params.set("busca", campoBusca.value.trim());
-            }
-            if (filtroStatus.value && filtroStatus.value !== "Todos") {
-                params.set("status", filtroStatus.value);
+            let query = supabaseClient
+                .from(TABELA)
+                .select("*")
+                .order("id", { ascending: false });
+
+            const status = filtroStatus.value;
+            if (status && status !== "Todos") {
+                query = query.eq("status_aprovacao", status);
             }
 
-            const qs = params.toString();
-            const url = `${API}/fichas${qs ? "?" + qs : ""}`;
-            const resp = await fetch(url);
-            const lista = await resp.json();
+            const busca = campoBusca.value.trim();
+            if (busca) {
+                const padrao = `%${busca}%`;
+                query = query.or(
+                    `nome.ilike.${padrao},cpf.ilike.${padrao},telefone.ilike.${padrao},cadastro_numero.ilike.${padrao}`
+                );
+            }
 
+            const { data, error } = await query;
+            if (error) throw new Error(error.message);
+
+            const lista = Array.isArray(data) ? data : [];
             tabelaFichas.innerHTML = "";
             if (!lista.length) {
                 tabelaFichas.innerHTML = `<tr><td colspan="7" class="centro">Nenhuma ficha encontrada.</td></tr>`;
@@ -494,11 +504,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 tabelaFichas.appendChild(tr);
             });
         } catch (err) {
-            tabelaFichas.innerHTML = `<tr><td colspan="7" class="centro">Erro ao conectar com o servidor.</td></tr>`;
+            tabelaFichas.innerHTML = `<tr><td colspan="7" class="centro">Erro ao conectar com o Supabase.</td></tr>`;
         }
     }
 
-    // Delegação de cliques nos botões da tabela
     tabelaFichas.addEventListener("click", function (e) {
         const btnVer = e.target.closest(".btn-ver");
         const btnPdf = e.target.closest(".btn-pdf");
@@ -511,7 +520,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (btnExcluir) excluirFichaPorId(btnExcluir.dataset.id, btnExcluir.dataset.nome);
     });
 
-    // Salvar (CREATE via POST ou UPDATE via PUT)
     formFicha.addEventListener("submit", async function (e) {
         e.preventDefault();
         if (btnSalvarFicha.disabled) return;
@@ -545,24 +553,77 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         payload.familiares = familiares;
 
+        const nome = String(payload.nome || "").trim();
+        const telefone = String(payload.telefone || "").trim();
+        if (!nome || !telefone) {
+            alert("Nome e telefone são obrigatórios.");
+            return;
+        }
+
         const idEdicao = fichaIdInput.value.trim();
-        const url = idEdicao ? `${API}/fichas/${idEdicao}` : `${API}/fichas`;
-        const metodo = idEdicao ? "PUT" : "POST";
 
         btnSalvarFicha.disabled = true;
         const textoOriginal = btnSalvarFicha.innerHTML;
         btnSalvarFicha.textContent = "Salvando...";
 
         try {
-            const resp = await fetch(url, {
-                method: metodo,
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-            const res = await resp.json();
-            if (!resp.ok) throw new Error(res.erro || "Erro ao salvar.");
+            if (idEdicao) {
+                const atual = await buscarFichaPorId(idEdicao);
+                const fichaCompleta = Object.assign({}, atual.dados_ficha || {}, payload);
+                const cadastroNumero = String(fichaCompleta.cadastro_numero || "").trim() || String(idEdicao).padStart(4, "0");
+                fichaCompleta.cadastro_numero = cadastroNumero;
 
-            alert(res.mensagem);
+                const { error } = await supabaseClient
+                    .from(TABELA)
+                    .update({
+                        cadastro_numero: cadastroNumero,
+                        nome,
+                        cpf: String(fichaCompleta.cpf || "").trim() || null,
+                        telefone,
+                        bairro: String(fichaCompleta.bairro || "").trim() || null,
+                        cidade: String(fichaCompleta.cidade || "").trim() || null,
+                        status_aprovacao: String(fichaCompleta.status_aprovacao || "Em análise").trim(),
+                        dados_ficha: fichaCompleta,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq("id", idEdicao);
+
+                if (error) throw new Error(error.message || "Erro ao atualizar ficha.");
+                alert("Ficha atualizada com sucesso!");
+            } else {
+                const cadastroInicial = String(payload.cadastro_numero || "").trim() || null;
+                const { data, error } = await supabaseClient
+                    .from(TABELA)
+                    .insert([{
+                        cadastro_numero: cadastroInicial,
+                        nome,
+                        cpf: String(payload.cpf || "").trim() || null,
+                        telefone,
+                        bairro: String(payload.bairro || "").trim() || null,
+                        cidade: String(payload.cidade || "").trim() || null,
+                        status_aprovacao: String(payload.status_aprovacao || "Em análise").trim(),
+                        dados_ficha: payload
+                    }])
+                    .select()
+                    .single();
+
+                if (error) throw new Error(error.message || "Erro ao salvar ficha.");
+
+                if (!cadastroInicial && data && data.id) {
+                    const gerado = String(data.id).padStart(4, "0");
+                    const dadosAtualizados = Object.assign({}, data.dados_ficha || {}, { cadastro_numero: gerado });
+                    await supabaseClient
+                        .from(TABELA)
+                        .update({
+                            cadastro_numero: gerado,
+                            dados_ficha: dadosAtualizados
+                        })
+                        .eq("id", data.id);
+                }
+
+                alert("Ficha salva com sucesso!");
+            }
+
             fecharModalForm();
             carregarTabela();
         } catch (err) {

@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cantata de Natal — Cadastro de Beneficiários ASA / ADRA 2026</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -73,11 +74,11 @@
                     <i class="fa-solid fa-scroll"></i>
                     <h2 id="tituloModalForm">Preencher Ficha de Beneficiário (2026)</h2>
                 </div>
-                <button type="button" id="fecharForm" class="btn-x">&times;</button>
+                <button type="button" id="fecharForm" class="btn-x">×</button>
             </div>
 
             <form id="formFicha" class="modal-conteudo-scroll">
-                <!-- ID oculto: vazio = criar (POST), preenchido = editar (PUT) -->
+                <!-- ID oculto: vazio = criar, preenchido = editar -->
                 <input type="hidden" id="fichaId" value="">
 
                 <p class="aviso-obrigatorio">
@@ -470,7 +471,7 @@
                     <button type="button" id="btnImprimirFicha" class="btn-dourado">
                         <i class="fa-solid fa-file-pdf"></i> Baixar PDF / Imprimir
                     </button>
-                    <button type="button" id="fecharVisualizacao" class="btn-x">&times;</button>
+                    <button type="button" id="fecharVisualizacao" class="btn-x">×</button>
                 </div>
             </div>
 
@@ -479,6 +480,6 @@
         </div>
     </div>
 
-    <script src="../js/js.js"></script>
+    <script src="js.js"></script>
 </body>
 </html>
