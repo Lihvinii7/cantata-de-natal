@@ -1,8 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Preenche com a URL e a chave anon public do teu projeto no Supabase
- const SUPABASE_URL = "https://uqufwzvdtriniiboidas.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
+    const SUPABASE_URL = "https://uqufwzvdtriniiboidas.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
     const TABELA = "beneficiarios_cantata";
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        console.error("SDK do Supabase não carregado.");
+        return;
+    }
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -116,6 +120,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
 
             modalFormulario.classList.add("aberto");
         } catch (err) {
+            console.error(err);
             alert(err.message);
         }
     }
@@ -414,6 +419,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
                 setTimeout(() => window.print(), 250);
             }
         } catch (err) {
+            console.error(err);
             alert(err.message);
         }
     }
@@ -433,6 +439,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
             alert("Ficha excluída com sucesso!");
             carregarTabela();
         } catch (err) {
+            console.error(err);
             alert(err.message);
         }
     }
@@ -456,9 +463,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
                 query = query.eq("status_aprovacao", status);
             }
 
-            const busca = campoBusca.value.trim();
-            if (busca) {
-                const padrao = `%${busca}%`;
+            const buscaLimpa = campoBusca.value.trim().replace(/[,()]/g, " ");
+            if (buscaLimpa) {
+                const padrao = `%${buscaLimpa}%`;
                 query = query.or(
                     `nome.ilike.${padrao},cpf.ilike.${padrao},telefone.ilike.${padrao},cadastro_numero.ilike.${padrao}`
                 );
@@ -504,6 +511,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
                 tabelaFichas.appendChild(tr);
             });
         } catch (err) {
+            console.error("Erro Supabase:", err);
             tabelaFichas.innerHTML = `<tr><td colspan="7" class="centro">Erro ao conectar com o Supabase.</td></tr>`;
         }
     }
@@ -627,6 +635,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_6-u4Tr3cMa9g9J_ASicUOQ_nVDpo4NV";
             fecharModalForm();
             carregarTabela();
         } catch (err) {
+            console.error(err);
             alert(err.message);
         } finally {
             btnSalvarFicha.disabled = false;
