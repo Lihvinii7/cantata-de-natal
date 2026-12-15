@@ -1,0 +1,785 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --natal-verde: #14532d;
+    --natal-verde-medio: #166534;
+    --natal-verde-claro: #dcfce7;
+    --natal-vermelho: #991b1b;
+    --natal-vermelho-vivo: #b91c1c;
+    --natal-vermelho-claro: #fee2e2;
+    --natal-dourado: #d97706;
+    --natal-dourado-brilho: #fbbf24;
+    --natal-dourado-claro: #fef3c7;
+    --bg-creme: #faf8f5;
+    --card-bg: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --border-color: #e7e5e4;
+    --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-creme);
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(20, 83, 45, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(153, 27, 27, 0.08) 0%, transparent 45%),
+        radial-gradient(rgba(217, 119, 6, 0.18) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    animation: entradaSuave 0.55s ease both;
+}
+
+/* =====================================================
+   CABEÇALHO TEMÁTICO CANTATA DE NATAL
+===================================================== */
+.topo-sistema {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 22px 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0f3d22 0%, var(--natal-verde) 55%, var(--natal-vermelho) 145%);
+    color: #fff;
+    box-shadow: 0 14px 32px -10px rgba(20, 83, 45, 0.35);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.topo-sistema::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulsarLuzNatal 4s ease-in-out infinite;
+}
+
+.selo-natal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+}
+
+.selo-natal i {
+    color: var(--natal-dourado-brilho);
+    animation: brilhoEstrela 2.4s ease-in-out infinite;
+}
+
+.topo-sistema h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+}
+
+.topo-sistema p {
+    color: #e7e5e4;
+    font-size: 13.5px;
+    margin-top: 4px;
+}
+
+/* =====================================================
+   CARD PRINCIPAL E BARRA DE FILTROS
+===================================================== */
+.card-sistema {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px -6px rgba(28, 25, 23, 0.08);
+    border-top: 3px solid var(--natal-dourado);
+}
+
+.barra-filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.barra-busca {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+}
+
+.barra-busca input {
+    width: 100%;
+    padding: 12px 40px 12px 14px;
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fafaf9;
+    transition: var(--transition);
+}
+
+.barra-busca input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--natal-verde-medio);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.14);
+}
+
+.barra-busca i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--natal-verde-medio);
+}
+
+.select-filtro {
+    padding: 12px 14px;
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fafaf9;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.select-filtro:focus {
+    outline: none;
+    border-color: var(--natal-verde-medio);
+}
+
+/* =====================================================
+   TABELA E BADGES
+===================================================== */
+.tabela-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f5f5f4;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f5f5f4;
+    color: var(--natal-verde);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    animation: linhaEntrar 0.35s ease both;
+}
+
+tbody tr:hover {
+    background: #fefce8;
+}
+
+.centro {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 28px;
+}
+
+.badge-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--natal-dourado-claro);
+    color: #92400e;
+}
+
+.badge-status.aprovado {
+    background: var(--natal-verde-claro);
+    color: var(--natal-verde);
+}
+
+.badge-status.reprovado {
+    background: var(--natal-vermelho-claro);
+    color: var(--natal-vermelho);
+}
+
+/* =====================================================
+   BOTÕES TEMÁTICOS
+===================================================== */
+.btn-natal-primario, .btn-dourado, .btn-cinza, .btn-acao {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-natal-primario {
+    background: linear-gradient(135deg, var(--natal-vermelho) 0%, var(--natal-vermelho-vivo) 100%);
+    color: #fff;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    box-shadow: 0 6px 16px rgba(153, 27, 27, 0.28);
+}
+
+.btn-natal-primario::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 243, 199, 0.35), transparent);
+    transition: left 0.55s ease;
+}
+
+.btn-natal-primario:hover::before {
+    left: 140%;
+}
+
+.btn-natal-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(153, 27, 27, 0.35);
+}
+
+.btn-dourado {
+    background: linear-gradient(135deg, #b45309 0%, var(--natal-dourado) 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.btn-dourado:hover {
+    transform: translateY(-2px);
+}
+
+.btn-cinza {
+    background: #e7e5e4;
+    color: #292524;
+}
+
+.btn-cinza:hover {
+    background: #d6d3d1;
+}
+
+.acoes-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.btn-acao {
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.btn-acao:hover {
+    transform: translateY(-2px);
+}
+
+.btn-ver { background: #dcfce7; color: #14532d; }
+.btn-ver:hover { background: #166534; color: #fff; }
+
+.btn-pdf { background: #fef3c7; color: #92400e; }
+.btn-pdf:hover { background: #d97706; color: #fff; }
+
+.btn-editar { background: #e0f2fe; color: #075985; }
+.btn-editar:hover { background: #0284c7; color: #fff; }
+
+.btn-excluir { background: #fee2e2; color: #991b1b; }
+.btn-excluir:hover { background: #b91c1c; color: #fff; }
+
+/* =====================================================
+   MODAIS E FORMULÁRIO
+===================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 20, 0.65);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal-overlay.aberto {
+    display: flex;
+    animation: fadeBackdrop 0.25s ease both;
+}
+
+.modal-janela {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35);
+    animation: modalNatalEntrar 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-grande { max-width: 960px; }
+.modal-documento { max-width: 900px; background: #d6d3d1; }
+
+.modal-cabecalho {
+    background: linear-gradient(135deg, #0f3d22 0%, var(--natal-verde) 65%, var(--natal-vermelho) 150%);
+    color: #fff;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--natal-dourado);
+}
+
+.titulo-modal-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.titulo-modal-wrap i {
+    color: var(--natal-dourado-brilho);
+    font-size: 18px;
+}
+
+.modal-cabecalho h2 { font-size: 17px; }
+
+.acoes-topo-doc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-x {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-x:hover {
+    background: var(--natal-vermelho-vivo);
+    transform: rotate(90deg);
+}
+
+.modal-conteudo-scroll {
+    padding: 20px 24px;
+    overflow-y: auto;
+}
+
+.aviso-obrigatorio {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.secao-form {
+    border: 1px solid #e7e5e4;
+    border-left: 4px solid var(--natal-verde-medio);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #fafaf9;
+    transition: var(--transition);
+}
+
+.secao-form:focus-within {
+    border-left-color: var(--natal-dourado);
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.06);
+}
+
+.secao-form legend {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--natal-verde);
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.secao-form legend i {
+    color: var(--natal-dourado);
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: 1 / -1; }
+.mt-16 { margin-top: 16px; }
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #44403c;
+}
+
+.campo input, .campo select, .campo textarea {
+    padding: 9px 10px;
+    border: 1px solid #d6d3d1;
+    border-radius: 7px;
+    font-size: 13px;
+    background: #fff;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: none;
+    border-color: var(--natal-verde-medio);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+}
+
+.grupo-checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.grupo-checkbox label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.grid-comodos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.linha-familiar {
+    display: grid;
+    grid-template-columns: 2fr 1.1fr 1fr 1.2fr 1.2fr auto;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+    animation: linhaEntrar 0.25s ease both;
+}
+
+.linha-familiar input {
+    padding: 7px 8px;
+    border: 1px solid #d6d3d1;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.btn-secundario-pequeno {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px dashed var(--natal-dourado);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secundario-pequeno:hover {
+    background: #fde68a;
+}
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 12px;
+}
+
+/* =====================================================
+   ANIMAÇÕES TEMÁTICAS
+===================================================== */
+@keyframes brilhoEstrela {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.9;
+        filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.4));
+    }
+    50% {
+        transform: scale(1.22) rotate(12deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95));
+    }
+}
+
+@keyframes pulsarLuzNatal {
+    0%, 100% { transform: scale(1); opacity: 0.65; }
+    50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes entradaSuave {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalNatalEntrar {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes linhaEntrar {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* =====================================================
+   ESTILO DO DOCUMENTO OFICIAL A4 (MODELO ASA / ADRA)
+===================================================== */
+.folha-a4-container {
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.pagina-ficha {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 12mm 14mm;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    color: #000;
+    line-height: 1.35;
+}
+
+.ficha-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.ficha-cabecalho-centro {
+    text-align: center;
+    flex: 1;
+}
+
+.ficha-cabecalho-centro h3 {
+    font-size: 11pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ficha-cabecalho-centro h4 {
+    font-size: 10.5pt;
+    font-weight: bold;
+    margin: 2px 0;
+}
+
+.ficha-cabecalho-centro p {
+    font-size: 8.5pt;
+}
+
+.ficha-box-cadastro {
+    border: 1.5px solid #000;
+    padding: 5px 10px;
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: bold;
+    min-width: 110px;
+}
+
+.ficha-secao-titulo {
+    background: #e5e7eb;
+    border: 1px solid #000;
+    padding: 3px 8px;
+    font-weight: bold;
+    font-size: 10pt;
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+
+.ficha-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+    font-size: 9.8pt;
+}
+
+.ficha-campo {
+    flex: 1;
+    min-width: 140px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 1px;
+}
+
+.ficha-campo strong {
+    font-weight: bold;
+}
+
+.ficha-opcoes {
+    margin-bottom: 5px;
+    font-size: 9.5pt;
+}
+
+.ficha-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    font-size: 9pt;
+}
+
+.ficha-tabela th, .ficha-tabela td {
+    border: 1px solid #000;
+    padding: 4px 6px;
+    text-align: left;
+    height: 22px;
+}
+
+.ficha-tabela th {
+    background: #f3f4f6;
+    color: #000;
+    text-align: center;
+}
+
+.ficha-caixa-texto {
+    border: 1px solid #000;
+    min-height: 75px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    font-size: 9.8pt;
+    white-space: pre-wrap;
+}
+
+.ficha-assinaturas {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    text-align: center;
+    font-size: 9.5pt;
+}
+
+.linha-ass {
+    border-top: 1px solid #000;
+    padding-top: 4px;
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .grid-form, .grid-comodos, .linha-familiar {
+        grid-template-columns: 1fr;
+    }
+    .span-2, .span-3 { grid-column: auto; }
+}
+
+/* IMPRESSÃO / EXPORTAÇÃO PDF LIMPA */
+@media print {
+    body {
+        background: #fff !important;
+        background-image: none !important;
+        padding: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .modal-overlay {
+        position: static;
+        background: none;
+        padding: 0;
+        display: block !important;
+    }
+    .modal-janela {
+        max-height: none;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        animation: none !important;
+    }
+    .folha-a4-container {
+        padding: 0;
+        gap: 0;
+    }
+    .pagina-ficha {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+    }
+    .pagina-ficha:last-child {
+        page-break-after: auto;
+    }
+}
