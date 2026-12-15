@@ -12,7 +12,7 @@
 </head>
 <body>
 
-    <!-- =====================================================
+   <!-- =====================================================
          TELA DE LOGIN ADMIN (BLOQUEIA ACESSO SEM AUTENTICAÇÃO)
     ====================================================== -->
     <div id="telaLoginAdmin" class="login-overlay no-print">
@@ -26,12 +26,17 @@
 
             <div class="campo">
                 <label for="loginEmail">E-mail do Administrador</label>
-                <input type="email" id="loginEmail" required placeholder="admin@exemplo.com">
+                <input type="email" id="loginEmail" required placeholder="admin@exemplo.com" autocapitalize="none" autocorrect="off" spellcheck="false">
             </div>
 
             <div class="campo">
                 <label for="loginSenha">Senha</label>
-                <input type="password" id="loginSenha" required placeholder="••••••••">
+                <div class="campo-senha-wrap">
+                    <input type="password" id="loginSenha" required placeholder="••••••••" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    <button type="button" id="btnToggleSenha" class="btn-olho-senha" title="Mostrar ou ocultar senha">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
             </div>
 
             <p id="erroLoginMsg" class="erro-login"></p>
@@ -42,6 +47,7 @@
         </form>
     </div>
 
+    
     <!-- =====================================================
          TELA PRINCIPAL (LISTA DE FICHAS - CANTATA DE NATAL)
     ====================================================== -->
